@@ -1,9 +1,16 @@
+
 package com.ecommerce.project.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import lombok.ToString;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -18,22 +25,30 @@ import java.util.Set;
                 @UniqueConstraint(columnNames = "email")
         }
 )
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString(onlyExplicitlyIncluded = true)
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_id")
+    @ToString.Include
     private Long userId;
 
     @NotBlank
     @Size(max = 20)
     @Column(name = "username")
+    @ToString.Include
     private String userName;
 
     @NotBlank
     @Size(max = 50)
     @Email
     @Column(name = "email")
+    @ToString.Include
     private String email;
 
     @NotBlank
@@ -73,6 +88,18 @@ public class User {
     private List<Address> addresses = new ArrayList<>();
 
 
+    // User <----> Cart
+    @OneToOne(
+            mappedBy = "user",
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE
+            },
+            orphanRemoval = true
+    )
+    private Cart cart;
+
+
     // User ----> Product
     @OneToMany(
             mappedBy = "user",
@@ -84,96 +111,4 @@ public class User {
     )
     private Set<Product> products = new HashSet<>();
 
-
-    // 1. No-argument constructor
-    public User() {
-    }
-
-
-    // 2. Parameterized constructor
-    public User(String userName, String email, String password) {
-        this.userName = userName;
-        this.email = email;
-        this.password = password;
-    }
-
-
-    // 3. Getters and Setters
-
-    public Long getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Long userId) {
-        this.userId = userId;
-    }
-
-
-    public String getUserName() {
-        return userName;
-    }
-
-    public void setUserName(String userName) {
-        this.userName = userName;
-    }
-
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-
-    public Set<Role> getRoles() {
-        return roles;
-    }
-
-    public void setRoles(Set<Role> roles) {
-        this.roles = roles;
-    }
-
-
-    public List<Address> getAddresses() {
-        return addresses;
-    }
-
-    public void setAddresses(List<Address> addresses) {
-        this.addresses = addresses;
-    }
-
-
-    public Set<Product> getProducts() {
-        return products;
-    }
-
-    public void setProducts(Set<Product> products) {
-        this.products = products;
-    }
-
-
-    // Manual toString()
-    // We intentionally DO NOT include roles, addresses, or products.
-    // This prevents circular references when these entities refer back to User.
-
-    @Override
-    public String toString() {
-        return "User{" +
-                "userId=" + userId +
-                ", userName='" + userName + '\'' +
-                ", email='" + email + '\'' +
-                ", password='" + password + '\'' +
-                '}';
-    }
 }

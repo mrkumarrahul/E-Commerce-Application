@@ -3,12 +3,24 @@ package com.ecommerce.project.model;
 
 import jakarta.persistence.*;
 
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import lombok.ToString;
+
 @Entity
 @Table(name = "cart_items")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString(onlyExplicitlyIncluded = true)
 public class CartItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @ToString.Include
     private Long cartItemId;
 
     @ManyToOne
@@ -19,87 +31,13 @@ public class CartItem {
     @JoinColumn(name = "product_id")
     private Product product;
 
+    @ToString.Include
     private Integer quantity;
+
+    @ToString.Include
     private double discount;
+
+    @ToString.Include
     private double productPrice;
 
-
-    // 1. No-argument constructor
-    public CartItem() {
-    }
-
-
-    // 2. All-argument constructor
-    public CartItem(Long cartItemId, Cart cart, Product product,
-                    Integer quantity, double discount, double productPrice) {
-        this.cartItemId = cartItemId;
-        this.cart = cart;
-        this.product = product;
-        this.quantity = quantity;
-        this.discount = discount;
-        this.productPrice = productPrice;
-    }
-
-
-    // 3. Getters and Setters
-
-    public Long getCartItemId() {
-        return cartItemId;
-    }
-
-    public void setCartItemId(Long cartItemId) {
-        this.cartItemId = cartItemId;
-    }
-
-    public Cart getCart() {
-        return cart;
-    }
-
-    public void setCart(Cart cart) {
-        this.cart = cart;
-    }
-
-    public Product getProduct() {
-        return product;
-    }
-
-    public void setProduct(Product product) {
-        this.product = product;
-    }
-
-    public Integer getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
-    }
-
-    public double getDiscount() {
-        return discount;
-    }
-
-    public void setDiscount(double discount) {
-        this.discount = discount;
-    }
-
-    public double getProductPrice() {
-        return productPrice;
-    }
-
-    public void setProductPrice(double productPrice) {
-        this.productPrice = productPrice;
-    }
-
-
-    // 4. Manual toString()
-    @Override
-    public String toString() {
-        return "CartItem{" +
-                "cartItemId=" + cartItemId +
-                ", quantity=" + quantity +
-                ", discount=" + discount +
-                ", productPrice=" + productPrice +
-                '}';
-    }
 }
