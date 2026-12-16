@@ -10,6 +10,7 @@ import com.ecommerce.project.payload.ProductDto;
 import com.ecommerce.project.repositories.CartItemRepository;
 import com.ecommerce.project.repositories.CartRepository;
 import com.ecommerce.project.repository.ProductRepository;
+import com.ecommerce.project.util.AuthUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -66,7 +67,7 @@ public class CartServiceImpl implements CartService {
         newCartItem.setProductPrice(product.getPrice());
         newCartItem.setCart(cart);
         newCartItem.setQuantity(quantity);
-        newCartItem.setDiscount(cartItem.getDiscount());
+        newCartItem.setDiscount(newCartItem.getDiscount());
         cartItemRepository.save(newCartItem);
         product.setQuantity(product.getQuantity());
         cart.setTotalPrice(cart.getTotalPrice()+(product.getSpecialPrice()*quantity));

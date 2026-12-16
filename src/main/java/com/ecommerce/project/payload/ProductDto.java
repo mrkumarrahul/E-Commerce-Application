@@ -1,3 +1,4 @@
+
 package com.ecommerce.project.payload;
 
 public class ProductDto {
@@ -9,6 +10,7 @@ public class ProductDto {
     private double discount;
     private double price;
     private double specialPrice;
+    private String description;
 
     // No-argument constructor
     public ProductDto() {
@@ -17,7 +19,7 @@ public class ProductDto {
     // Constructor with all fields
     public ProductDto(Long productId, String productName, String image,
                       Integer quantity, double discount, double price,
-                      double specialPrice) {
+                      double specialPrice, String description) {
 
         this.productId = productId;
         this.productName = productName;
@@ -26,10 +28,10 @@ public class ProductDto {
         this.discount = discount;
         this.price = price;
         this.specialPrice = specialPrice;
+        this.description = description;
     }
 
     // Getters
-
     public Long getProductId() {
         return productId;
     }
@@ -58,8 +60,11 @@ public class ProductDto {
         return specialPrice;
     }
 
-    // Setters
+    public String getDescription() {
+        return description;
+    }
 
+    // Setters
     public void setProductId(Long productId) {
         this.productId = productId;
     }
@@ -88,8 +93,11 @@ public class ProductDto {
         this.specialPrice = specialPrice;
     }
 
-    // toString()
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
+    // toString()
     @Override
     public String toString() {
         return "ProductDto{" +
@@ -100,6 +108,7 @@ public class ProductDto {
                 ", discount=" + discount +
                 ", price=" + price +
                 ", specialPrice=" + specialPrice +
+                ", description='" + description + '\'' +
                 '}';
     }
 }
