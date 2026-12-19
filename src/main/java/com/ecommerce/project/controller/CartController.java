@@ -27,8 +27,8 @@ public class CartController {
 
     @GetMapping("/carts")
     public ResponseEntity<List<CartDTO>> getCarts(){
-        List<CartDTO> cartDTO=cartService.getAllCarts();
-        return new ResponseEntity<List<CartDTO>>(cartDTO,HttpStatus.FOUND);
+        List<CartDTO> cartDTOS=cartService.getAllCarts();
+        return new ResponseEntity<List<CartDTO>>(cartDTOS,HttpStatus.FOUND);
     }
 
 }
