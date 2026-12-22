@@ -14,12 +14,9 @@ import com.ecommerce.project.util.AuthUtils;
 import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -133,7 +130,11 @@ public class CartServiceImpl implements CartService{
         String emailId= authUtil.loggedInEmail();
         Cart userCart=cartRepository.findCartByEmail(emailId);
         Long cartId = userCart.getCartId();
-        Product product=productRepository.findById(cartId)
+
+        Cart cart=cartRepository.findById(cartId)
+                .orElseThrow(()-> new ResourceNotFoundException("Cart","cartId",cartId));
+
+        Product product=productRepository.findById(productId)
                 .orElseThrow(()-> new ResourceNotFoundException("Cart","cartId",cartId));
 
         if (product.getQuantity() == 0) {
@@ -153,20 +154,22 @@ public class CartServiceImpl implements CartService{
         cartItem.setProductPrice(product.getSpecialPrice());
         cartItem.setQuantity(cartItem.getQuantity()+quantity);
         cartItem.setDiscount(product.getDiscount());
-        userCart.setTotalPrice(userCart.getTotalPrice()+(userCart.getTotalPrice()*quantity));
+        cart.setTotalPrice(cart.getTotalPrice()+(cartItem.getProductPrice()*quantity));
+        cartRepository.save(cart);
         CartItem updatedCartItem=cartItemRepository.save(cartItem);
         if (updatedCartItem.getQuantity()==0){
             cartItemRepository.deleteById(cartId);
         }
 
-        CartDTO cartDTO=modelMapper.map(userCart,CartDTO.class);
-        List<CartItem> cartItems = userCart.getCartItems();
+        CartDTO cartDTO=modelMapper.map(cart,CartDTO.class);
+        List<CartItem> cartItems = cart.getCartItems();
         Stream<ProductDto> productDtoStream = cartItems.stream().map(item->{
             ProductDto prd=modelMapper.map(item.getProduct(),ProductDto.class);
             prd.setQuantity(item.getQuantity());
             return prd;
         });
         cartDTO.setProducts(productDtoStream.toList());
+        //cartDTO.setTotalPrice(cart.getTotalPrice());
         return cartDTO;
     }
 
