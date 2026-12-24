@@ -24,7 +24,7 @@ public class ProductController {
     @Autowired
     ProductService productService;
 
-    @PostMapping("/admin/categories/{categoryId}/productDto")
+    @PostMapping("/admin/categories/{categoryId}/product")
     public ResponseEntity<ProductDto> addProduct(@Valid @RequestBody ProductDto productDto, @PathVariable Long categoryId){
          ProductDto savedProductDto= productService.addProduct(categoryId,productDto);
          return new ResponseEntity<>(savedProductDto, CREATED);
