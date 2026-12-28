@@ -3,6 +3,7 @@ package com.ecommerce.project.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import lombok.ToString;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,8 +40,9 @@ public class Address {
     @Size(min = 2, message = "Country name must be at least 2 characters")
     private String country;
 
-    @ManyToMany(mappedBy = "addresses")
-    private List<User> users = new ArrayList<>();
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
 
     // No-argument constructor required by JPA
@@ -129,12 +131,12 @@ public class Address {
         this.country = country;
     }
 
-    public List<User> getUsers() {
-        return users;
+    public User getUsers() {
+        return user;
     }
 
-    public void setUsers(List<User> users) {
-        this.users = users;
+    public void setUser(User users) {
+        this.user = user;
     }
 
 
