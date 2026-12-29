@@ -10,4 +10,6 @@ public interface AddressService {
     AddressDTO createAddress(AddressDTO addressDTO, User user);
 
     List<AddressDTO> getAddresses();
+
+    AddressDTO getAddress(@Valid Long addressId);
 }
