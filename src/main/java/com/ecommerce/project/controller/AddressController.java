@@ -42,4 +42,11 @@ public class AddressController {
           return new ResponseEntity<>(addressDTO,HttpStatus.OK);
       }
 
+      @GetMapping("/address")
+      public ResponseEntity<List<AddressDTO>> getAddress(){
+          User user=authUtil.loggedInUser();
+          List<AddressDTO> addressDTO=addressService.getAddressByUser(user);
+          return new ResponseEntity<>(addressDTO,HttpStatus.OK);
+      }
+
 }
