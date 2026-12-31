@@ -49,4 +49,10 @@ public class AddressController {
           return new ResponseEntity<>(addressDTO,HttpStatus.OK);
       }
 
+    @PutMapping("/addresses/{addressId}")
+    public ResponseEntity<AddressDTO> updateAddressById(@PathVariable Long addressId, @RequestBody AddressDTO addressDTO){
+        AddressDTO addressDTO1=addressService.updateAddressById(addressId,addressDTO);
+        return new ResponseEntity<>(addressDTO,HttpStatus.CREATED);
+    }
+
 }

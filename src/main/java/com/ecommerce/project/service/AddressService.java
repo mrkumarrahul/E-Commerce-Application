@@ -14,4 +14,6 @@ public interface AddressService {
     AddressDTO getAddress(@Valid Long addressId);
 
     List<AddressDTO> getAddressByUser(User user);
+
+    AddressDTO updateAddressById(Long addressId, AddressDTO addressDTO);
 }

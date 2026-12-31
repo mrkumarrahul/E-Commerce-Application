@@ -80,7 +80,7 @@ public class User {
 
 
     // User <----> Address
-    @ManyToMany(
+    @OneToMany(
             cascade = {
                     CascadeType.PERSIST,
                     CascadeType.MERGE

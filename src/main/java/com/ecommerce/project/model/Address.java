@@ -135,7 +135,7 @@ public class Address {
         return user;
     }
 
-    public void setUser(User users) {
+    public void setUser(User user) {
         this.user = user;
     }
 
