@@ -55,4 +55,10 @@ public class AddressController {
         return new ResponseEntity<>(addressDTO,HttpStatus.CREATED);
     }
 
+    @DeleteMapping("/addresses/{addressId}")
+    public ResponseEntity<String> deleteAddress(@PathVariable Long addressId){
+          String address=addressService.deleteAddress(addressId);
+          return new ResponseEntity<>(address,HttpStatus.OK);
+    }
+
 }

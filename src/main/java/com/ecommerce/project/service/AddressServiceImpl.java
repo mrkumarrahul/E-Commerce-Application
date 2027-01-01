@@ -113,5 +113,19 @@ public AddressDTO updateAddressById(Long addressId, AddressDTO addressDTO) {
     return modelMapper.map(updatedAddress, AddressDTO.class);
 }
 
+    @Override
+    public String deleteAddress(Long addressId) {
+        Address addressFromDatabase = addressRepository.findById(addressId)
+                        .orElseThrow(()->new ResourceNotFoundException("address","AddressId",addressId));
+
+        User user = addressFromDatabase.getUsers();
+        user.getAddresses().removeIf(address -> address.getId().equals(addressId));
+        userRepository.save(user);
+        addressRepository.delete(addressFromDatabase);
+        return "Address with addressId: "+addressId+" deleted";
+    }
+
+
+
 
 }
